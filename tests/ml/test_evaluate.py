@@ -1,8 +1,8 @@
 import random
 
-from diffrisk.ml.dataset import ChangeSample
-from diffrisk.ml.evaluate import RepoResult, age_score, cluster_bootstrap, drop_censored, time_matched
-from diffrisk.ml.metrics import average_precision
+from reviewfirst.ml.dataset import ChangeSample
+from reviewfirst.ml.evaluate import RepoResult, age_score, cluster_bootstrap, drop_censored, time_matched
+from reviewfirst.ml.metrics import average_precision
 
 
 def _skewed():

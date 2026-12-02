@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from diffrisk.ml.bench import run
-from diffrisk.ml.dataset import ChangeSample
-from diffrisk.ml.mine import mine_repo
+from reviewfirst.ml.bench import run
+from reviewfirst.ml.dataset import ChangeSample
+from reviewfirst.ml.mine import mine_repo
 
 from .test_ml_core import calm_diff, risky_diff
 
@@ -22,7 +22,7 @@ def synthetic(repos=("r1", "r2", "r3"), n=8):
 
 
 def test_model_ranks_unseen_repo_and_explains():
-    from diffrisk.ml.model import RiskModel
+    from reviewfirst.ml.model import RiskModel
 
     samples = synthetic()
     train = [s for s in samples if s.repo != "r3"]
@@ -42,7 +42,7 @@ def test_bench_includes_model_per_held_out_repo():
 
 
 def test_single_class_training_rejected():
-    from diffrisk.ml.model import RiskModel
+    from reviewfirst.ml.model import RiskModel
 
     with pytest.raises(ValueError):
         RiskModel().fit([s for s in synthetic() if s.label == 0])

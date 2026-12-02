@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from diffrisk.ml.conformal import class_conditional_thresholds, coverage_report, decide
-from diffrisk.ml.corpus import dedupe, label_repo
-from diffrisk.ml.dataset import ChangeSample
-from diffrisk.ml.osv import Advisory, parse_record
+from reviewfirst.ml.conformal import class_conditional_thresholds, coverage_report, decide
+from reviewfirst.ml.corpus import dedupe, label_repo
+from reviewfirst.ml.dataset import ChangeSample
+from reviewfirst.ml.osv import Advisory, parse_record
 
 RECORD = {
     "id": "GHSA-xxxx",
@@ -92,7 +92,7 @@ def _synthetic():
 
 
 def test_train_and_evaluate_uses_disjoint_repos_and_reports_all_sections():
-    from diffrisk.ml.training import train_and_evaluate
+    from reviewfirst.ml.training import train_and_evaluate
 
     model, card = train_and_evaluate(_synthetic())
     repos = card["repos"]
@@ -105,8 +105,8 @@ def test_train_and_evaluate_uses_disjoint_repos_and_reports_all_sections():
 
 
 def test_artifact_roundtrip_and_tamper_detection(tmp_path):
-    from diffrisk.ml import artifact
-    from diffrisk.ml.training import train_and_evaluate
+    from reviewfirst.ml import artifact
+    from reviewfirst.ml.training import train_and_evaluate
 
     model, card = train_and_evaluate(_synthetic())
     artifact.save(model, tmp_path, card)
@@ -121,9 +121,9 @@ def test_artifact_roundtrip_and_tamper_detection(tmp_path):
 
 
 def test_score_changes_ranks_and_explains_hunks():
-    from diffrisk.ml.diff import parse_unified_diff
-    from diffrisk.ml.service import Change, score_changes
-    from diffrisk.ml.training import train_and_evaluate
+    from reviewfirst.ml.diff import parse_unified_diff
+    from reviewfirst.ml.service import Change, score_changes
+    from reviewfirst.ml.training import train_and_evaluate
     from .test_ml_core import calm_diff, risky_diff
 
     model, _ = train_and_evaluate(_synthetic())
@@ -131,6 +131,6 @@ def test_score_changes_ranks_and_explains_hunks():
                Change("b" * 40, "runner", "x", tuple(parse_unified_diff(risky_diff(1))))]
     results = score_changes(model, changes)
     assert results[0].sha.startswith("b") and results[0].category == "command-injection"
-    from diffrisk.ml.render import to_markdown
+    from reviewfirst.ml.render import to_markdown
 
-    assert "diffrisk" in to_markdown(results)
+    assert "reviewfirst" in to_markdown(results)

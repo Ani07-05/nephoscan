@@ -1,4 +1,4 @@
-"""`diffrisk risk`: rank git changes by security risk with a calibrated ML model."""
+"""`reviewfirst risk`: rank git changes by security risk with a calibrated ML model."""
 
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ data_app = typer.Typer(help="Build labeled training corpora.")
 risk_app.add_typer(data_app, name="data")
 console = Console()
 
-DEFAULT_MODEL_DIR = Path(os.environ.get("DIFFRISK_MODEL", Path.home() / ".cache" / "diffrisk" / "risk-model"))
-DEFAULT_CACHE = Path.home() / ".cache" / "diffrisk" / "corpus"
+DEFAULT_MODEL_DIR = Path(os.environ.get("DIFFRISK_MODEL", Path.home() / ".cache" / "reviewfirst" / "risk-model"))
+DEFAULT_CACHE = Path.home() / ".cache" / "reviewfirst" / "corpus"
 
 
 def _fail(message: str) -> "typer.Exit":
@@ -37,9 +37,9 @@ def data_build(
     cache: Path = typer.Option(DEFAULT_CACHE, help="Where bare clones are kept"),
 ):
     """OSV advisories -> fix commits -> SZZ blame -> labeled commits."""
-    from diffrisk.ml.corpus import build_corpus
-    from diffrisk.ml.dataset import dump_jsonl
-    from diffrisk.ml.osv import download_ecosystem, load_advisories
+    from reviewfirst.ml.corpus import build_corpus
+    from reviewfirst.ml.dataset import dump_jsonl
+    from reviewfirst.ml.osv import download_ecosystem, load_advisories
 
     advisories = []
     for eco in ecosystem:
@@ -67,9 +67,9 @@ def data_labelsheet(
     seed: int = typer.Option(0),
 ):
     """Sample positives and write sheet.csv + cases.md for a manual label-precision audit."""
-    from diffrisk.ml.dataset import load_jsonl
-    from diffrisk.ml.labelcheck import build_sheet, sample_positives
-    from diffrisk.ml.osv import load_advisories
+    from reviewfirst.ml.dataset import load_jsonl
+    from reviewfirst.ml.labelcheck import build_sheet, sample_positives
+    from reviewfirst.ml.osv import load_advisories
 
     advisories = [a for a in load_advisories(cache / f"osv-{ecosystem}.zip", ecosystem) if a.fix_commits]
     picks = sample_positives(load_jsonl(corpus), n, seed=seed)
@@ -80,7 +80,7 @@ def data_labelsheet(
 @data_app.command("labelscore")
 def data_labelscore(sheet: Path = typer.Argument(..., exists=True)):
     """Label precision (with 95% Wilson CI) from a filled-in sheet.csv."""
-    from diffrisk.ml.labelcheck import score_sheet
+    from reviewfirst.ml.labelcheck import score_sheet
 
     try:
         result = score_sheet(sheet)
@@ -98,9 +98,9 @@ def train(
     cv_folds: int = typer.Option(5, help="Grouped CV folds for the model card (0 to skip; slower)"),
 ):
     """Train on some repos, calibrate on others, report on repos never seen."""
-    from diffrisk.ml import artifact
-    from diffrisk.ml.dataset import load_jsonl
-    from diffrisk.ml.training import train_and_evaluate
+    from reviewfirst.ml import artifact
+    from reviewfirst.ml.dataset import load_jsonl
+    from reviewfirst.ml.training import train_and_evaluate
 
     samples = load_jsonl(corpus)
     try:
@@ -135,12 +135,12 @@ def _print_card(card: dict) -> None:
 @risk_app.command("card")
 def card(model_dir: Path = typer.Option(DEFAULT_MODEL_DIR, "--model")):
     """Show how the model was trained and how well it did."""
-    from diffrisk.ml import artifact
+    from reviewfirst.ml import artifact
 
     try:
         _, c = artifact.load(model_dir)
     except FileNotFoundError:
-        raise _fail(f"no model at {model_dir}; run `diffrisk risk train`")
+        raise _fail(f"no model at {model_dir}; run `reviewfirst risk train`")
     _print_card(c)
     console.print(json.dumps({k: c[k] for k in ("n_samples", "n_positive", "corpus_sha256", "environment", "limitations")}, indent=2))
 
@@ -155,14 +155,14 @@ def score(
     fail_on: Optional[str] = typer.Option(None, help="Exit 1 if any commit is at this decision: high | uncertain"),
 ):
     """Rank commits in a range by calibrated vulnerability-introduction risk."""
-    from diffrisk.ml import artifact
-    from diffrisk.ml.render import BADGE, to_markdown
-    from diffrisk.ml.service import read_changes, score_changes
+    from reviewfirst.ml import artifact
+    from reviewfirst.ml.render import BADGE, to_markdown
+    from reviewfirst.ml.service import read_changes, score_changes
 
     try:
         model, _ = artifact.load(model_dir)
     except FileNotFoundError:
-        raise _fail(f"no model at {model_dir}; run `diffrisk risk train` (see docs/RISK.md)")
+        raise _fail(f"no model at {model_dir}; run `reviewfirst risk train` (see docs/RISK.md)")
     except artifact.UntrustedModelError as e:
         raise _fail(f"refusing to load model: {e}")
     try:

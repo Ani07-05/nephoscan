@@ -1,10 +1,10 @@
-# diffrisk
+# reviewfirst
 
 Two checks for code you are about to ship.
 
-1. **`diffrisk risk`**: rank commits by how likely they are to introduce a vulnerability, so reviewers read the
+1. **`reviewfirst risk`**: rank commits by how likely they are to introduce a vulnerability, so reviewers read the
    riskiest first. Calibrated ML model with abstention ("high / uncertain / low").
-2. **`diffrisk public-env`**: find secrets exposed through client-side env prefixes (`NEXT_PUBLIC_`, `VITE_`,
+2. **`reviewfirst public-env`**: find secrets exposed through client-side env prefixes (`NEXT_PUBLIC_`, `VITE_`,
    `PUBLIC_`, ...). Those variables are inlined into the browser bundle, so a secret set that way leaks without
    ever being hardcoded.
 
@@ -15,12 +15,12 @@ pip install -e .
 
 ## Use
 ```bash
-diffrisk public-env .                          # scan env files, configs, client code
-diffrisk public-env . --bundle .next --fail    # also search the built output; exit 1 on MEDIUM or worse
+reviewfirst public-env .                          # scan env files, configs, client code
+reviewfirst public-env . --bundle .next --fail    # also search the built output; exit 1 on MEDIUM or worse
 
-diffrisk risk data build -e PyPI -o corpus.jsonl --max-repos 45   # label commits from OSV advisories
-diffrisk risk train corpus.jsonl                                  # train, calibrate, evaluate
-diffrisk risk score origin/main..HEAD                             # rank a branch
+reviewfirst risk data build -e PyPI -o corpus.jsonl --max-repos 45   # label commits from OSV advisories
+reviewfirst risk train corpus.jsonl                                  # train, calibrate, evaluate
+reviewfirst risk score origin/main..HEAD                             # rank a branch
 ```
 
 ## Results

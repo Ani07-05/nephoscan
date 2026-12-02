@@ -1,12 +1,12 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from diffrisk.ml.baselines import BASELINES
-from diffrisk.ml.bench import run
-from diffrisk.ml.dataset import ChangeSample, leave_repo_out, temporal_split
-from diffrisk.ml.diff import filter_to_changed_lines, parse_patch, parse_unified_diff
-from diffrisk.ml.features import FEATURE_NAMES, extract_features
-from diffrisk.ml.metrics import average_precision, effort_aware_recall, recall_at_fraction, reciprocal_rank
+from reviewfirst.ml.baselines import BASELINES
+from reviewfirst.ml.bench import run
+from reviewfirst.ml.dataset import ChangeSample, leave_repo_out, temporal_split
+from reviewfirst.ml.diff import filter_to_changed_lines, parse_patch, parse_unified_diff
+from reviewfirst.ml.features import FEATURE_NAMES, extract_features
+from reviewfirst.ml.metrics import average_precision, effort_aware_recall, recall_at_fraction, reciprocal_rank
 
 DIFF = """diff --git a/app/auth.py b/app/auth.py
 --- a/app/auth.py

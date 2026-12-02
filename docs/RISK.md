@@ -1,4 +1,4 @@
-# Change-risk ranking (`diffrisk risk`)
+# Change-risk ranking (`reviewfirst risk`)
 
 Ranks git commits by the probability that they introduce a vulnerability, so reviewers read the riskiest first.
 It answers "which changes deserve attention", not "is this code vulnerable".
@@ -9,18 +9,18 @@ It answers "which changes deserve attention", not "is this code vulnerable".
 pip install ''
 
 # 1. Build a labeled corpus from OSV advisories (PyPI, npm). Needs git and network.
-diffrisk risk data build -e PyPI -o corpus.jsonl --max-repos 60
+reviewfirst risk data build -e PyPI -o corpus.jsonl --max-repos 60
 
 # 2. Train, calibrate and evaluate on repositories the model never saw.
-diffrisk risk train corpus.jsonl
+reviewfirst risk train corpus.jsonl
 
 # 3. Score a branch.
-diffrisk risk score origin/main..HEAD
-diffrisk risk score origin/main..HEAD --format markdown --fail-on high   # CI gate
-diffrisk risk card                                                       # how it was trained, how well it did
+reviewfirst risk score origin/main..HEAD
+reviewfirst risk score origin/main..HEAD --format markdown --fail-on high   # CI gate
+reviewfirst risk card                                                       # how it was trained, how well it did
 ```
 
-The model lives in `~/.cache/diffrisk/risk-model` (override with `DIFFRISK_MODEL` or `--model`).
+The model lives in `~/.cache/reviewfirst/risk-model` (override with `DIFFRISK_MODEL` or `--model`).
 When a model is installed, the GitHub App adds a risk section to its PR comment.
 
 ## How it works

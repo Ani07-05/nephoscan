@@ -1,4 +1,4 @@
-# diffrisk: project report
+# reviewfirst: project report
 
 ## 1. Problem
 Security reviewers cannot read every change. Two failure modes motivate this work:
@@ -12,8 +12,8 @@ Security reviewers cannot read every change. Two failure modes motivate this wor
 ## 2. System
 | Component | Command | Method |
 |---|---|---|
-| Change-risk ranking | `diffrisk risk score <range>` | Logistic regression + gradient-boosted trees on diff features and TF-IDF of added code; conformal abstention |
-| Client-exposed secrets | `diffrisk public-env <repo> --bundle <build>` | Deterministic rules on env/config/client code, plus a cross-check of env values against the shipped bundle |
+| Change-risk ranking | `reviewfirst risk score <range>` | Logistic regression + gradient-boosted trees on diff features and TF-IDF of added code; conformal abstention |
+| Client-exposed secrets | `reviewfirst public-env <repo> --bundle <build>` | Deterministic rules on env/config/client code, plus a cross-check of env values against the shipped bundle |
 
 ## 3. Data
 - **Source:** OSV advisories for PyPI (8,608 with GitHub fix commits), 28 repositories with at least 2 advisories.
@@ -63,7 +63,7 @@ on average and lose a high-risk call in 5-9% of cases.
 ## 7. Reproduce
 ```bash
 pip install -e '.[ml]'
-diffrisk risk data build -e PyPI -o corpus.jsonl --max-repos 45
-diffrisk risk train corpus.jsonl            # writes model, card and CV with CIs
-diffrisk risk data labelsheet corpus.jsonl  # then fill sheet.csv and run: risk data labelscore
+reviewfirst risk data build -e PyPI -o corpus.jsonl --max-repos 45
+reviewfirst risk train corpus.jsonl            # writes model, card and CV with CIs
+reviewfirst risk data labelsheet corpus.jsonl  # then fill sheet.csv and run: risk data labelscore
 ```

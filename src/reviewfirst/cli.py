@@ -1,12 +1,12 @@
-"""diffrisk command line: change-risk ranking and client-exposed secret detection."""
+"""reviewfirst command line: change-risk ranking and client-exposed secret detection."""
 
 import typer
 
-from diffrisk.public_env_cli import public_env
-from diffrisk.risk_cli import risk_app
+from reviewfirst.public_env_cli import public_env
+from reviewfirst.risk_cli import risk_app
 
 app = typer.Typer(
-    name="diffrisk",
+    name="reviewfirst",
     help="Rank code changes by security risk and find secrets shipped to browsers.",
     add_completion=False,
     no_args_is_help=True,

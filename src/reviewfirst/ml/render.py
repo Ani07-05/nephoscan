@@ -13,7 +13,7 @@ def to_markdown(results: Sequence[ChangeRisk], limit: int = 10) -> str:
     shown = [r for r in results if r.decision != "low"][:limit]
     counts = {d: sum(r.decision == d for r in results) for d in BADGE}
     lines: List[str] = [
-        "### diffrisk: change risk",
+        "### reviewfirst: change risk",
         f"{len(results)} commits scored: **{counts['high']} high**, {counts['uncertain']} need review, {counts['low']} low.",
         "",
     ]
