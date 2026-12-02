@@ -1,4 +1,4 @@
-"""Benchmark harness: `python -m reviewfirst.ml.bench data.jsonl`."""
+"""Benchmark harness: `python -m nephoscan.ml.bench data.jsonl`."""
 
 from __future__ import annotations
 

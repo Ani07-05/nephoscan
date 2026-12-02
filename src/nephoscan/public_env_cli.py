@@ -1,4 +1,4 @@
-"""`reviewfirst public-env`: find secrets exposed through client-side env prefixes."""
+"""`nephoscan public-env`: find secrets exposed through client-side env prefixes."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from reviewfirst.public_env import scan_bundle, scan_repo
+from nephoscan.public_env import scan_bundle, scan_repo
 
 console = Console()
 ORDER = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}

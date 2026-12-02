@@ -1,12 +1,12 @@
-"""reviewfirst command line: change-risk ranking and client-exposed secret detection."""
+"""nephoscan command line: change-risk ranking and client-exposed secret detection."""
 
 import typer
 
-from reviewfirst.public_env_cli import public_env
-from reviewfirst.risk_cli import risk_app
+from nephoscan.public_env_cli import public_env
+from nephoscan.risk_cli import risk_app
 
 app = typer.Typer(
-    name="reviewfirst",
+    name="nephoscan",
     help="Rank code changes by security risk and find secrets shipped to browsers.",
     add_completion=False,
     no_args_is_help=True,

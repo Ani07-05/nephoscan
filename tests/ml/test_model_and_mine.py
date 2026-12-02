@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from reviewfirst.ml.bench import run
-from reviewfirst.ml.dataset import ChangeSample
-from reviewfirst.ml.mine import mine_repo
+from nephoscan.ml.bench import run
+from nephoscan.ml.dataset import ChangeSample
+from nephoscan.ml.mine import mine_repo
 
 from .test_ml_core import calm_diff, risky_diff
 
@@ -22,7 +22,7 @@ def synthetic(repos=("r1", "r2", "r3"), n=8):
 
 
 def test_model_ranks_unseen_repo_and_explains():
-    from reviewfirst.ml.model import RiskModel
+    from nephoscan.ml.model import RiskModel
 
     samples = synthetic()
     train = [s for s in samples if s.repo != "r3"]
@@ -42,7 +42,7 @@ def test_bench_includes_model_per_held_out_repo():
 
 
 def test_single_class_training_rejected():
-    from reviewfirst.ml.model import RiskModel
+    from nephoscan.ml.model import RiskModel
 
     with pytest.raises(ValueError):
         RiskModel().fit([s for s in synthetic() if s.label == 0])

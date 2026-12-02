@@ -2,8 +2,8 @@ import csv
 
 import pytest
 
-from reviewfirst.ml.dataset import ChangeSample
-from reviewfirst.ml.labelcheck import sample_positives, score_sheet, wilson
+from nephoscan.ml.dataset import ChangeSample
+from nephoscan.ml.labelcheck import sample_positives, score_sheet, wilson
 
 
 def test_sample_caps_per_repo_and_only_positives():

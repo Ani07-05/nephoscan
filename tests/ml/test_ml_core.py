@@ -1,12 +1,12 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from reviewfirst.ml.baselines import BASELINES
-from reviewfirst.ml.bench import run
-from reviewfirst.ml.dataset import ChangeSample, leave_repo_out, temporal_split
-from reviewfirst.ml.diff import filter_to_changed_lines, parse_patch, parse_unified_diff
-from reviewfirst.ml.features import FEATURE_NAMES, extract_features
-from reviewfirst.ml.metrics import average_precision, effort_aware_recall, recall_at_fraction, reciprocal_rank
+from nephoscan.ml.baselines import BASELINES
+from nephoscan.ml.bench import run
+from nephoscan.ml.dataset import ChangeSample, leave_repo_out, temporal_split
+from nephoscan.ml.diff import filter_to_changed_lines, parse_patch, parse_unified_diff
+from nephoscan.ml.features import FEATURE_NAMES, extract_features
+from nephoscan.ml.metrics import average_precision, effort_aware_recall, recall_at_fraction, reciprocal_rank
 
 DIFF = """diff --git a/app/auth.py b/app/auth.py
 --- a/app/auth.py

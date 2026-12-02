@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from reviewfirst.ml.conformal import class_conditional_thresholds, coverage_report, decide
-from reviewfirst.ml.corpus import dedupe, label_repo
-from reviewfirst.ml.dataset import ChangeSample
-from reviewfirst.ml.osv import Advisory, parse_record
+from nephoscan.ml.conformal import class_conditional_thresholds, coverage_report, decide
+from nephoscan.ml.corpus import dedupe, label_repo
+from nephoscan.ml.dataset import ChangeSample
+from nephoscan.ml.osv import Advisory, parse_record
 
 RECORD = {
     "id": "GHSA-xxxx",
@@ -92,7 +92,7 @@ def _synthetic():
 
 
 def test_train_and_evaluate_uses_disjoint_repos_and_reports_all_sections():
-    from reviewfirst.ml.training import train_and_evaluate
+    from nephoscan.ml.training import train_and_evaluate
 
     model, card = train_and_evaluate(_synthetic())
     repos = card["repos"]
@@ -105,8 +105,8 @@ def test_train_and_evaluate_uses_disjoint_repos_and_reports_all_sections():
 
 
 def test_artifact_roundtrip_and_tamper_detection(tmp_path):
-    from reviewfirst.ml import artifact
-    from reviewfirst.ml.training import train_and_evaluate
+    from nephoscan.ml import artifact
+    from nephoscan.ml.training import train_and_evaluate
 
     model, card = train_and_evaluate(_synthetic())
     artifact.save(model, tmp_path, card)
@@ -121,9 +121,9 @@ def test_artifact_roundtrip_and_tamper_detection(tmp_path):
 
 
 def test_score_changes_ranks_and_explains_hunks():
-    from reviewfirst.ml.diff import parse_unified_diff
-    from reviewfirst.ml.service import Change, score_changes
-    from reviewfirst.ml.training import train_and_evaluate
+    from nephoscan.ml.diff import parse_unified_diff
+    from nephoscan.ml.service import Change, score_changes
+    from nephoscan.ml.training import train_and_evaluate
     from .test_ml_core import calm_diff, risky_diff
 
     model, _ = train_and_evaluate(_synthetic())
@@ -131,6 +131,6 @@ def test_score_changes_ranks_and_explains_hunks():
                Change("b" * 40, "runner", "x", tuple(parse_unified_diff(risky_diff(1))))]
     results = score_changes(model, changes)
     assert results[0].sha.startswith("b") and results[0].category == "command-injection"
-    from reviewfirst.ml.render import to_markdown
+    from nephoscan.ml.render import to_markdown
 
-    assert "reviewfirst" in to_markdown(results)
+    assert "nephoscan" in to_markdown(results)

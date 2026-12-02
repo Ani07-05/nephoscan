@@ -1,4 +1,4 @@
-from reviewfirst.public_env import classify, scan_bundle, scan_repo
+from nephoscan.public_env import classify, scan_bundle, scan_repo
 
 KEY = "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0"
 

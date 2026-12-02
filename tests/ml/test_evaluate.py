@@ -1,8 +1,8 @@
 import random
 
-from reviewfirst.ml.dataset import ChangeSample
-from reviewfirst.ml.evaluate import RepoResult, age_score, cluster_bootstrap, drop_censored, time_matched
-from reviewfirst.ml.metrics import average_precision
+from nephoscan.ml.dataset import ChangeSample
+from nephoscan.ml.evaluate import RepoResult, age_score, cluster_bootstrap, drop_censored, time_matched
+from nephoscan.ml.metrics import average_precision
 
 
 def _skewed():
