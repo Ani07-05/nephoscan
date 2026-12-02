@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.skops
+corpus*.jsonl
+label-audit/
+.pytest_cache/
