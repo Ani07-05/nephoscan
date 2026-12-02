@@ -23,6 +23,14 @@ nephoscan risk train corpus.jsonl                                  # train, cali
 nephoscan risk score origin/main..HEAD                             # rank a branch
 ```
 
+## Docker
+```bash
+docker run --rm -v "$PWD:/work:ro" ghcr.io/ani07-05/nephoscan public-env . --bundle .next --fail
+docker run --rm -v "$PWD:/repo:ro" -v ~/.cache/nephoscan/risk-model:/home/scanner/model:ro \
+  ghcr.io/ani07-05/nephoscan risk score origin/main..HEAD --repo /repo --model /home/scanner/model
+```
+`risk score` needs a trained model (see Use); `public-env` needs nothing else.
+
 ## Results
 28 held-out repositories, 3 seeds, PR-AUC with 95% CIs over repositories (chance 0.167):
 
