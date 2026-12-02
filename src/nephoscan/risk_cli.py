@@ -17,7 +17,7 @@ data_app = typer.Typer(help="Build labeled training corpora.")
 risk_app.add_typer(data_app, name="data")
 console = Console()
 
-DEFAULT_MODEL_DIR = Path(os.environ.get("DIFFRISK_MODEL", Path.home() / ".cache" / "nephoscan" / "risk-model"))
+DEFAULT_MODEL_DIR = Path(os.environ.get("NEPHOSCAN_MODEL", Path.home() / ".cache" / "nephoscan" / "risk-model"))
 DEFAULT_CACHE = Path.home() / ".cache" / "nephoscan" / "corpus"
 
 

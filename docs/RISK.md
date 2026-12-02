@@ -20,7 +20,7 @@ nephoscan risk score origin/main..HEAD --format markdown --fail-on high   # CI g
 nephoscan risk card                                                       # how it was trained, how well it did
 ```
 
-The model lives in `~/.cache/nephoscan/risk-model` (override with `DIFFRISK_MODEL` or `--model`).
+The model lives in `~/.cache/nephoscan/risk-model` (override with `NEPHOSCAN_MODEL` or `--model`).
 When a model is installed, the GitHub App adds a risk section to its PR comment.
 
 ## How it works

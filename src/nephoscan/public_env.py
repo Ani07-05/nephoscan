@@ -145,7 +145,7 @@ def scan_bundle(bundle: Path, values: Dict[str, Set[str]]) -> List[Exposure]:
         text = _read(path)
         if text is None:
             continue
-        rel = path.as_posix()
+        rel = path.relative_to(bundle).as_posix()
         for name, vals in values.items():
             for v in vals:
                 if v in text:
